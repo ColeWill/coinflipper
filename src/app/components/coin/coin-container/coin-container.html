@@ -1,0 +1,38 @@
+<div class="flex flex-col items-center space-y-4 border p-4">
+  <div class="grid grid-cols-3">
+    <div class="flex flex-col items-center">
+      <app-coin></app-coin>
+      <button
+        class="mt-10 border p-4 text-xl rounded cursor-pointer bg-blue-500 hover:bg-blue-600 text-white shadow-md"
+        (click)="flipCoin()"
+      >
+        Flip Coin
+      </button>
+    </div>
+    <div class="pl-5">
+      @if(coinFlipHistory$ | async; as coinFlipHistory){
+      <h3 class="text-lg font-semibold mt-4">History:</h3>
+      <div class="w-full max-w-xs space-y-2">
+        @for(item of coinFlipHistory?.length ? coinFlipHistory : []; let i =
+        $index; track $index) {
+        <div class="p-2 border rounded bg-gray-100 text-sm">
+          <span class="text-blue-600 font-bold">{{
+            coinFlipHistory.length - $index
+          }}</span>
+          Flip: {{ i + 1 }} Result:
+          <span
+            [ngClass]="{
+              'text-green-500': item.result === 'HEADS'
+            }"
+          >
+            {{ item.result }}
+          </span>
+        </div>
+        }
+      </div>
+      }
+    </div>
+    <div class="border ml-4 pl-4">col 3</div>
+  </div>
+  <div class="p-4"></div>
+</div>

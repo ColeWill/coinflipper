@@ -1,0 +1,19 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { CoinFlipState, CoinStateService } from './coin-state.service';
+import { Observable } from 'rxjs';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-coin',
+  imports: [CommonModule],
+  templateUrl: './coin.html',
+  styleUrl: './coin.scss',
+})
+export class Coin implements OnInit {
+  coinState$: Observable<CoinFlipState> | null = null;
+
+  coinStateService = inject(CoinStateService);
+  ngOnInit(): void {
+    this.coinState$ = this.coinStateService.coinState$;
+  }
+}
