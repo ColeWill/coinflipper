@@ -1,5 +1,5 @@
 <div class="flex flex-col items-center space-y-4 border p-4">
-  <div class="grid grid-cols-3">
+  <div class="grid grid-cols-2">
     <div class="flex flex-col items-center">
       <app-coin></app-coin>
       <button
@@ -8,6 +8,7 @@
       >
         Flip Coin
       </button>
+      <div class="p-4">Next flip probability</div>
     </div>
     <div class="pl-5">
       @if(coinFlipHistory$ | async; as coinFlipHistory){
@@ -27,12 +28,21 @@
           >
             {{ item.result }}
           </span>
+          <span class="pl-2 font-semibold">
+            Win?:
+            <input
+              class="ml-1 h-4 m-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
+              type="checkbox"
+              [checked]="item.isWin"
+              (change)="onWinCheckboxChange($event, item.timestamp)"
+            />
+          </span>
         </div>
+        } @empty {
+        <p class="text-gray-500">No flips recorded yet.</p>
         }
       </div>
       }
     </div>
-    <div class="border ml-4 pl-4">col 3</div>
   </div>
-  <div class="p-4"></div>
 </div>

@@ -11,6 +11,7 @@ export interface CoinFlipState {
 export interface FlipHistory {
   result: HeadsOrTails;
   timestamp: number;
+  isWin: boolean;
 }
 
 @Injectable({
@@ -45,10 +46,28 @@ export class CoinStateService {
     const newFlip: FlipHistory = {
       result: headsOrTailsText,
       timestamp: Date.now(),
+      isWin: false,
     };
 
     this._coinStateSubject.next(newState);
     const currentHistory = this._flipHistorySubject.getValue();
     this._flipHistorySubject.next([...currentHistory, newFlip]);
+  }
+
+  toggleWin(isWin: boolean, timestamp: number) {
+    console.log('toggleWin:', isWin, timestamp);
+    const currentHistory = this._flipHistorySubject.getValue();
+
+    const updatedHistory = currentHistory.map((flip) => {
+      if (flip.timestamp === timestamp) {
+        return {
+          ...flip,
+          isWin: isWin,
+        };
+      }
+      return flip;
+    });
+
+    this._flipHistorySubject.next(updatedHistory);
   }
 }
