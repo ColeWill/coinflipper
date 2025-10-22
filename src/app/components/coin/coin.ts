@@ -1,5 +1,8 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { CoinFlipState, CoinStateService } from './coin-state.service';
+import {
+  CoinFlipState,
+  CoinStateService,
+} from '../../services/coin/coin-state.service';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 
