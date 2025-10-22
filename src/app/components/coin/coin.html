@@ -1,0 +1,11 @@
+@if(coinState$ | async; as coinState){
+<div
+  [ngClass]="{
+    'bg-amber-500 shadow-amber-800': coinState.isHeads,
+    'bg-gray-400 shadow-gray-700': !coinState.isHeads
+  }"
+  class="w-48 h-48 rounded-full flex items-center justify-center shadow-2xl hover:shadow-xl transition-shadow duration-300 ease-in-out bg-gradient-to-br from-opacity-90 to-opacity-100"
+>
+  <h1 class="text-4xl font-bold uppercase text-white">{{ coinState.text }}</h1>
+</div>
+}
