@@ -1,15 +1,16 @@
 @if(streakProbability$ | async; as streakProbability){
-<div
-  class="flex flex-col p-5 border rounded"
-  [ngClass]="{
-      'bg-green-100': streakProbability.probability === 0.75,
-      'bg-green-200': streakProbability.probability === 0.875,
-      'bg-green-300': streakProbability.probability === 0.9375,
-      'bg-green-400': streakProbability.probability === 0.96875,
-      'bg-green-500': streakProbability.probability >= 0.984375,
+<div class="flex flex-col p-5 border rounded" [class]="colorClassName$ | async">
+  <div>
+    <span class="font-bold"> Prediction: </span>
 
-    }"
->
+    <span class="font-bold">
+      {{
+        streakProbability.probability === 0.5
+          ? "WIN/LOSS"
+          : streakProbability.prediction
+      }}
+    </span>
+  </div>
   <div class="">
     <span class="font-bold">Odds: </span>
     <span class="rounded px-1">
@@ -17,21 +18,6 @@
         streakProbability.probability >= 0.99
           ? "99%"
           : (streakProbability.probability | percent)
-      }}
-    </span>
-  </div>
-  <div>
-    <span class="font-bold"> Prediction: </span>
-
-    <span
-      [ngClass]="{
-        'text-green-500': streakProbability.prediction === 'WIN',
-      }"
-    >
-      {{
-        streakProbability.probability === 0.5
-          ? "WIN/LOSS"
-          : streakProbability.prediction
       }}
     </span>
   </div>

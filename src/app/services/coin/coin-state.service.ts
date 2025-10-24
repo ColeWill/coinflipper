@@ -1,5 +1,12 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, map, Observable, take } from 'rxjs';
+import {
+  BehaviorSubject,
+  combineLatest,
+  forkJoin,
+  map,
+  Observable,
+  take,
+} from 'rxjs';
 
 type HeadsOrTails = 'HEADS' | 'TAILS';
 
@@ -101,4 +108,11 @@ export class CoinStateService {
         return { probability, prediction, streakLength };
       })
     );
+
+  readonly combinedStreakData$: Observable<unknown> = this.flipHistory$.pipe(
+    map((history) => {
+      //for every new history emission build the probability into it.
+      const newHistory = [...history];
+    })
+  );
 }
