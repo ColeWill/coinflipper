@@ -1,7 +1,7 @@
 <div class="flex flex-col items-center space-y-4 p-4">
   <div class="grid grid-cols-3">
     <div class="flex flex-col items-center">
-      <app-coin></app-coin>
+      <app-coin [isFlipping]="isFlipping"></app-coin>
       <button
         class="mt-10 border p-4 text-xl rounded cursor-pointer bg-blue-500 hover:bg-blue-600 text-white shadow-md"
         (click)="flipCoin()"
@@ -10,33 +10,57 @@
       </button>
       <div class="p-4">Next flip probability</div>
     </div>
-    <div class="pl-5">
+    <div class="">
       @if(coinFlipHistory$ | async; as coinFlipHistory){
       <h3 class="text-lg font-semibold mt-4">History:</h3>
       <div class="w-full max-w-xs space-y-2">
         @for(item of coinFlipHistory?.length ? coinFlipHistory : []; let i =
         $index; track $index) {
         <div class="p-2 border rounded bg-gray-100 text-sm">
-          <span class="text-blue-600 font-bold">{{
-            coinFlipHistory.length - $index
-          }}</span>
-          Flip: {{ i + 1 }} Result:
-          <span
-            [ngClass]="{
-              'text-green-500': item.result === 'HEADS'
-            }"
-          >
-            {{ item.result }}
-          </span>
-          <span class="pl-2 font-semibold">
-            Win?:
-            <input
-              class="ml-1 h-4 m-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
-              type="checkbox"
-              [checked]="item.isWin"
-              (change)="onWinCheckboxChange($event, item.timestamp)"
-            />
-          </span>
+          <div class="flex flex-row">
+            <span class="text-blue-600 font-bold"
+              >Flip: &#35;{{ coinFlipHistory.length - $index }}</span
+            >
+          </div>
+          <div class="flex flex-row">
+            Result:
+            <span
+              class="pl-2"
+              [ngClass]="{
+                'text-green-500': item.result === 'HEADS'
+              }"
+            >
+              {{ item.result }}
+            </span>
+          </div>
+          <div class="flex flex-row justify-between">
+            <div class="flex flex-row">
+              <span class="font-semibold"> Win?: </span>
+              <input
+                class="ml-1 h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
+                type="checkbox"
+                [checked]="item.isWin"
+                (change)="onWinCheckboxChange($event, item.timestamp)"
+              />
+            </div>
+            <div>
+              {{ item.isWin ? "Win" : "Loss" }}
+            </div>
+          </div>
+          <div class="flex flex-row justify-between">
+            <div class="flex flex-rows">
+              <span class="font-semibold"> Completed?: </span>
+              <input
+                class="ml-1 h-4 w-4 text-green-600 border-gray-300 rounded focus:ring-green-500"
+                type="checkbox"
+                [checked]="item.isCompleted"
+                (change)="onCompletedCheckBoxChange($event, item.timestamp)"
+              />
+            </div>
+            <div class="flex flex-row">
+              {{ item.isCompleted ? "Completed" : "" }}
+            </div>
+          </div>
         </div>
         } @empty {
         <p class="text-gray-500">No flips recorded yet.</p>

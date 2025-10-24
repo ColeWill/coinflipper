@@ -1,5 +1,7 @@
 @if(coinState$ | async; as coinState){
+{{ isFlipping() }}
 <div
+  [class.flipAnimation]="isFlipping()"
   [ngClass]="{
     'bg-amber-500 shadow-amber-800': coinState.isHeads,
     'bg-gray-400 shadow-gray-700': !coinState.isHeads

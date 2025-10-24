@@ -1,0 +1,16 @@
+/* Define the keyframes for a 360-degree flip */
+@keyframes coin-flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    /* Spin 2 full revolutions + 180 degrees to land on the opposite side */
+    transform: rotateY(720deg);
+  }
+}
+
+/* Base class for the flip action */
+.flipAnimation {
+  animation: coin-flip 2s ease-out; /* 2 seconds duration */
+  animation-fill-mode: forwards; /* Holds the last keyframe position */
+}

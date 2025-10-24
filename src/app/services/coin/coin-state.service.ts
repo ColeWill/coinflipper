@@ -19,6 +19,7 @@ export interface FlipHistory {
   result: HeadsOrTails;
   timestamp: number;
   isWin: boolean;
+  isCompleted: boolean;
 }
 
 export interface StreakProbability {
@@ -60,6 +61,7 @@ export class CoinStateService {
       result: headsOrTailsText,
       timestamp: Date.now(),
       isWin: false,
+      isCompleted: false,
     };
 
     this._coinStateSubject.next(newState);
@@ -75,6 +77,22 @@ export class CoinStateService {
         return {
           ...flip,
           isWin: isWin,
+        };
+      }
+      return flip;
+    });
+
+    this._flipHistorySubject.next(updatedHistory);
+  }
+
+  toggleCompleted(isCompleted: boolean, timestamp: number) {
+    const currentHistory = this._flipHistorySubject.getValue();
+
+    const updatedHistory = currentHistory.map((flip) => {
+      if (flip.timestamp === timestamp) {
+        return {
+          ...flip,
+          isCompleted: isCompleted,
         };
       }
       return flip;

@@ -20,6 +20,7 @@ export class CoinContainer implements OnInit {
   coinFlipHistory$!: Observable<FlipHistory[]>;
   last10Items$!: Observable<FlipHistory[]>;
   streakProbability$!: Observable<StreakProbability>;
+  isFlipping: boolean = false;
 
   ngOnInit(): void {
     this.coinFlipHistory$ = this.coinStateService.flipHistory$.pipe(
@@ -32,11 +33,21 @@ export class CoinContainer implements OnInit {
   }
 
   flipCoin() {
+    this.isFlipping = true;
     this.coinStateService.flipCoin();
+
+    setTimeout(() => {
+      this.isFlipping = false;
+    }, 1500);
   }
 
   onWinCheckboxChange(event: Event, timestamp: number) {
     const isChecked = (event.target as HTMLInputElement).checked;
     this.coinStateService.toggleWin(isChecked, timestamp);
+  }
+
+  onCompletedCheckBoxChange(event: Event, timestamp: number) {
+    const isCompleted = (event.target as HTMLInputElement).checked;
+    this.coinStateService.toggleCompleted(isCompleted, timestamp);
   }
 }

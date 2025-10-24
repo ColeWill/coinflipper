@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, input } from '@angular/core';
 import {
   CoinFlipState,
   CoinStateService,
@@ -13,6 +13,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './coin.scss',
 })
 export class Coin implements OnInit {
+  readonly isFlipping = input<boolean>();
   coinState$: Observable<CoinFlipState> | null = null;
 
   coinStateService = inject(CoinStateService);
